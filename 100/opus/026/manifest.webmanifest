@@ -1,0 +1,20 @@
+{
+  "name": "Кофейня «У Лёши»",
+  "short_name": "У Лёши",
+  "description": "Кофе к вашему приходу: заказ в один тап, даже без интернета",
+  "lang": "ru",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe6",
+  "theme_color": "#f6efe6",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Как обычно", "short_name": "Как обычно", "description": "Собрать прошлый заказ", "url": "./?app=1#usual", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Кофе на всех", "short_name": "На всех", "description": "Собрать заказ на коллег", "url": "./?app=1#crew", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+  ]
+}

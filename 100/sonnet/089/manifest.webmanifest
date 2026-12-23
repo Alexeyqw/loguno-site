@@ -1,0 +1,19 @@
+{
+  "name": "Кофейня «У Лёши»",
+  "short_name": "У Лёши",
+  "description": "Соберите заказ и позвоните — кофе будет ждать. Вход со двора, ул. Ленина, 1.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b120d",
+  "theme_color": "#1b120d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b120d'/%3E%3Cpath d='M14 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z' fill='%23ff9f43'/%3E%3Cpath d='M46 30h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23ff9f43' stroke-width='4'/%3E%3Cpath d='M24 8q4 5 0 10M33 8q4 5 0 10' fill='none' stroke='%23f6ead8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

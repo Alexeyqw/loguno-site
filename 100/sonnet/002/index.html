@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня «У Лёши» — кофе на ул. Ленина, 1</title>
+<meta name="description" content="Эспрессо 150 ₽, капучино 250 ₽, латте 270 ₽. ул. Ленина, д. 1, вход со двора. Звоните: 8-900-000-00-00.">
+<style>
+  :root{--bg:#1b120d;--card:#2a1c14;--cream:#f6ead8;--muted:#c2a98f;--accent:#ff9f43;--ok:#5ad18f;--bad:#ff6b5e}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--cream);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header.hero{padding:72px 0 56px;background:radial-gradient(900px 400px at 80% -10%,#5a3520 0%,transparent 70%)}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--card);font-size:15px;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .open .dot{background:var(--ok);box-shadow:0 0 0 4px #5ad18f33}
+  .closed .dot{background:var(--bad)}
+  h1{font:800 clamp(40px,8vw,76px)/1.05 Georgia,"Times New Roman",serif;margin:22px 0 16px;letter-spacing:-.02em}
+  h1 em{color:var(--accent);font-style:normal}
+  .lead{color:var(--muted);max-width:520px;font-size:20px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-block;padding:16px 28px;border-radius:14px;font-weight:700;text-decoration:none;font-size:19px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#2a1500}
+  .btn.ghost{border:2px solid #5a4333;color:var(--cream)}
+  h2{font:700 30px Georgia,serif;margin-bottom:20px}
+  section{padding:40px 0}
+  .menu{display:grid;gap:14px}
+  .item{display:flex;align-items:baseline;gap:12px;background:var(--card);padding:20px 24px;border-radius:16px;font-size:22px}
+  .item .dots{flex:1;border-bottom:2px dotted #5a4333;transform:translateY(-5px)}
+  .item b{color:var(--accent);font-size:24px}
+  .item.no{opacity:.55}
+  .item.no b{color:var(--muted);font-size:18px;font-weight:500}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .info div{background:var(--card);padding:22px 24px;border-radius:16px}
+  .info small{display:block;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .info a{color:var(--cream)}
+  footer{padding:32px 0 100px;color:var(--muted);font-size:14px;text-align:center}
+  .hint{color:var(--muted);margin:-8px 0 18px}
+  .item .nm{flex:none}
+  .item b{order:2}.item .dots{order:1}
+  .step{order:3;display:inline-flex;align-items:center;gap:6px;margin-left:8px;align-self:center}
+  .step button{width:44px;height:44px;border-radius:12px;border:2px solid #5a4333;background:transparent;color:var(--cream);font:700 24px/1 system-ui;cursor:pointer}
+  .step button:hover{border-color:var(--accent)}
+  .step output{min-width:26px;text-align:center;font-size:22px;font-weight:700}
+  .item.on{outline:2px solid var(--accent)}
+  .item.on output{color:var(--accent)}
+  .order{margin-top:18px;background:#3a2417;border:2px solid var(--accent);border-radius:18px;padding:22px 24px}
+  .order[hidden]{display:none}
+  .sum{display:flex;justify-content:space-between;gap:16px;font-size:20px}
+  .sum strong{color:var(--accent);font-size:28px;white-space:nowrap}
+  .say{color:var(--muted);margin:10px 0 18px;font-size:16px}
+  .say q{color:var(--cream)}
+  .ordbtns{display:flex;flex-wrap:wrap;gap:12px}
+  button.btn{background:none;cursor:pointer;font-family:inherit}
+  @media(max-width:640px){.item{flex-wrap:wrap;font-size:20px}.item .dots{display:none}.item b{margin-left:auto}.step{width:100%;justify-content:flex-end;margin:4px 0 0}}
+  .sticky{display:none}
+  @media(max-width:640px){
+    .sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;text-align:center;box-shadow:0 8px 30px #000a;z-index:9}
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="status" id="status"><span class="dot"></span><span id="st">Ежедневно с 8 до 20</span></span>
+  <h1>Кофе, за которым<br>хочется <em>вернуться</em></h1>
+  <p class="lead">Кофейня «У Лёши». Эспрессо, капучино и латте — просто, вкусно и без очередей на ул. Ленина.</p>
+  <div class="cta">
+    <a class="btn primary" href="tel:+70000000000">Заказать: 8-900-000-00-00</a>
+    <a class="btn ghost" href="#where">Как нас найти</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>Меню</h2>
+    <p class="hint">Соберите заказ — мы покажем сумму, а вам останется позвонить.</p>
+    <div class="menu">
+      <div class="item" data-name="Эспрессо" data-price="150"><span class="nm">Эспрессо</span><span class="dots"></span><b>150 ₽</b>
+        <span class="step"><button type="button" aria-label="Убрать Эспрессо" data-d="-1">−</button><output>0</output><button type="button" aria-label="Добавить Эспрессо" data-d="1">+</button></span></div>
+      <div class="item" data-name="Капучино" data-price="250"><span class="nm">Капучино</span><span class="dots"></span><b>250 ₽</b>
+        <span class="step"><button type="button" aria-label="Убрать Капучино" data-d="-1">−</button><output>0</output><button type="button" aria-label="Добавить Капучино" data-d="1">+</button></span></div>
+      <div class="item" data-name="Латте" data-price="270"><span class="nm">Латте</span><span class="dots"></span><b>270 ₽</b>
+        <span class="step"><button type="button" aria-label="Убрать Латте" data-d="-1">−</button><output>0</output><button type="button" aria-label="Добавить Латте" data-d="1">+</button></span></div>
+      <div class="item no">Чай <span class="dots"></span><b>не продаём — мы про кофе</b></div>
+    </div>
+    <div class="order" id="order" hidden>
+      <div class="sum"><span id="ordText"></span><strong id="ordTotal"></strong></div>
+      <p class="say">Назовите по телефону: <q id="ordSay"></q></p>
+      <div class="ordbtns">
+        <a class="btn primary" id="ordCall" href="tel:+70000000000">Позвонить и заказать</a>
+        <button type="button" class="btn ghost" id="ordClear">Сбросить</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>Приходите</h2>
+    <div class="info">
+      <div><small>Адрес</small>ул. Ленина, д. 1<br>вход со двора</div>
+      <div><small>Часы работы</small>Ежедневно, 8:00–20:00</div>
+      <div><small>Телефон</small><a href="tel:+70000000000">8-900-000-00-00</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>Кофейня «У Лёши»</footer>
+<a class="btn primary sticky" href="tel:+70000000000">📞 Позвонить и заказать</a>
+
+<script>
+  var h=new Date().getHours(),open=h>=8&&h<20,s=document.getElementById('status');
+  s.classList.add(open?'open':'closed');
+  document.getElementById('st').textContent=open?'Открыто сейчас · до 20:00':'Сейчас закрыто · откроемся в 8:00';
+
+  var items=[].slice.call(document.querySelectorAll('.item[data-price]')),
+      box=document.getElementById('order'),sticky=document.querySelector('.sticky');
+  function render(){
+    var total=0,parts=[],cnt=0;
+    items.forEach(function(it){
+      var n=+it.querySelector('output').textContent;
+      it.classList.toggle('on',n>0);
+      if(n){total+=n*it.dataset.price;cnt+=n;parts.push(n+' × '+it.dataset.name)}
+    });
+    box.hidden=!cnt;
+    document.getElementById('ordText').textContent=parts.join(', ');
+    document.getElementById('ordTotal').textContent=total+' ₽';
+    document.getElementById('ordSay').textContent=parts.join(', ').replace(/ × /g,' ');
+    sticky.textContent=cnt?'📞 Заказать · '+total+' ₽':'📞 Позвонить и заказать';
+  }
+  items.forEach(function(it){
+    it.addEventListener('click',function(e){
+      var d=e.target.dataset&&e.target.dataset.d;if(!d)return;
+      var o=it.querySelector('output');
+      o.textContent=Math.max(0,Math.min(20,+o.textContent+ +d));
+      render();
+    });
+  });
+  document.getElementById('ordClear').addEventListener('click',function(){
+    items.forEach(function(it){it.querySelector('output').textContent=0});render();
+  });
+</script>
+</body>
+</html>

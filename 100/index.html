@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>100 раз «сделай лучше»</title>
+<meta name="description" content="Сайт кофейни после каждого из ста раундов «сделай лучше»: Sonnet и Opus, живые версии.">
+<meta property="og:title" content="100 раз «сделай лучше»">
+<meta property="og:description" content="Двигай ползунок и смотри, во что ИИ превратил сайт кофейни.">
+<style>
+:root{--bg:#FAFAF7;--surface:#fff;--ink:#141414;--muted:#66665F;--line:#E5E4DD;--accent:#2F4BFF;--on:#fff;--soft:#EEF0FF}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1C1C1C;--ink:#EDEDEA;--muted:#A3A39C;--line:#2C2C2C;--accent:#7D8CFF;--on:#0B0B0B;--soft:#1F2340;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif}
+button,a.b{font:600 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{display:grid;gap:16px;padding:16px;max-width:1600px;margin:0 auto}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0}.muted{color:var(--muted);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ctl{display:grid;gap:12px;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.num{display:flex;align-items:baseline;gap:12px}.num b{font-size:32px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.line button{padding:0;justify-content:center;font-size:20px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.stage{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:72svh}
+.stage iframe,.stage video{border:0;width:100%;height:100%;display:block}
+.stage video{background:#0e0e10;object-fit:contain}
+[hidden]{display:none!important}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+summary{padding:12px 16px;font-weight:600;cursor:pointer}
+#note{padding:0 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+@media(min-width:960px){
+.app{grid-template-columns:380px minmax(0,1fr);height:100vh;gap:24px;padding:24px}
+.side{overflow:auto;display:flex;flex-direction:column;gap:16px;padding-right:4px}
+.ctl{position:static;padding:0}.chips{flex-wrap:wrap;margin:0;padding:0}
+.stage{height:100%}}
+@media(max-width:959px){.side{display:contents}.top{order:0}.ctl{order:1}.stage{order:2}.more{order:3;display:grid;gap:16px}}
+@media(min-width:960px){.more{display:grid;gap:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="side">
+<div class="top"><h1>100 раз «сделай лучше»</h1><p class="muted">Двигай ползунок. Это живой сайт кофейни после каждого раунда, все кнопки нажимаются.</p></div>
+<div class="ctl">
+<div class="row" id="models"><button data-m="sonnet">Sonnet</button><button data-m="opus">Opus</button><button id="tl" aria-pressed="false">▶ Таймлапс</button></div>
+<div class="num" aria-live="polite"><b id="n">Раунд 0</b><span class="muted" id="l"></span></div>
+<div class="line"><button id="prev" aria-label="Предыдущий раунд">←</button><input id="s" type="range" min="0" max="100" value="0" aria-label="Раунд"><button id="next" aria-label="Следующий раунд">→</button></div>
+<div class="chips" id="chips"></div>
+</div>
+<div class="more">
+<div class="row"><a class="b" id="open" target="_blank" rel="noopener">Открыть на весь экран ↗</a></div>
+<details id="d"><summary>Что Клод сделал в этом раунде</summary><div id="note">Загружаю…</div></details>
+<p class="muted">Это эксперимент: кофейни не существует, номер телефона ненастоящий, заказ никуда не уйдёт. Каждый раунд Клоду писали одно и то же, примеров и подсказок не давали.</p>
+</div>
+</div>
+<div class="stage"><iframe id="f" title="Сайт кофейни" allow="microphone;accelerometer;gyroscope;autoplay;clipboard-write;web-share"></iframe><video id="v" controls playsinline muted preload="none" hidden></video></div>
+</div>
+<script>
+const M={sonnet:[[0,'как было'],[1,'первый раунд'],[2,'конструктор заказа'],[23,'тут пора остановиться'],[49,'звук кофейни'],[53,'пошёл снег'],[71,'бегущая лента'],[100,'финал']],
+opus:[[0,'как было'],[1,'сразу своя идея'],[18,'тут пора остановиться'],[70,'встряхни телефон'],[86,'заголовок стал заказом'],[88,'стаканчик для собаки'],[90,'гадание на гуще'],[99,'вёрстка сломалась'],[100,'финал']]};
+const $=i=>document.getElementById(i);let D=null,m='sonnet',i=0,t=0,video=false;
+const h=/^#(sonnet|opus)-(\d{1,3})$/.exec(location.hash);if(h){m=h[1];i=Math.min(100,+h[2])}
+function url(){return m+'/'+String(i).padStart(3,'0')+'/index.html'}
+function info(){$('n').textContent='Раунд '+i;$('s').value=i;$('open').href=url();
+document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!video&&+b.dataset.i===i));
+{const a=document.querySelector('#chips [aria-pressed=true]'),c=$('chips');if(a)c.scrollLeft=a.offsetLeft-c.offsetLeft-16}
+if(D){const r=D[m][i];$('l').textContent=r[0].toLocaleString('ru-RU')+' строк кода';$('note').textContent=i?(r[2].replace(/\*\*|`/g,'')||'Клод ничего не написал.'):'Исходный сайт. Клоду ещё ничего не писали.'}}
+function load(){info();clearTimeout(t);t=setTimeout(()=>{$('f').contentWindow.location.replace(new URL(url(),location.href));history.replaceState(null,'','#'+m+'-'+i)},180)}
+function vid(on){video=on;$('v').hidden=!on;$('f').hidden=on;$('tl').setAttribute('aria-pressed',on);if(on){$('v').src=m+'/timelapse.mp4';$('v').play().catch(()=>{})}else $('v').pause()}
+function go(k){i=Math.max(0,Math.min(100,k));if(video)vid(false);load()}
+function chips(){$('chips').replaceChildren(...M[m].map(([k,x])=>{const b=document.createElement('button');b.dataset.i=k;b.textContent=k+' · '+x;b.onclick=()=>go(k);return b}));$('chips').scrollLeft=0}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;chips();const on=video;load();if(on)vid(true)});
+$('s').oninput=()=>go(+$('s').value);$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('tl').onclick=()=>{vid(!video);info()};
+if(matchMedia('(min-width:960px)').matches)$('d').open=true;
+chips();load();fetch('data.json').then(r=>r.json()).then(x=>{D=x;info()}).catch(()=>{$('note').textContent='Описание не загрузилось, обнови страницу.'});
+</script>
+</body>
+</html>

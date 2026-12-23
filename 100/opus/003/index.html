@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня «У Лёши» — закажите кофе к своему приходу</title>
+<meta name="description" content="Кофейня «У Лёши» на ул. Ленина, 1. Соберите заказ онлайн, выберите время, и кофе будет готов, когда вы придёте. Эспрессо от 150 ₽.">
+<style>
+  :root{
+    --bg:#f6efe6; --ink:#2a1a12; --muted:#7a6457; --card:#fffaf4;
+    --accent:#c8581f; --accent-ink:#fff; --line:#e6d8c8; --ok:#2f7d4f; --off:#a33;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;letter-spacing:.2px;text-decoration:none}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+  .status.open .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(47,125,79,.6);animation:pulse 2s infinite}
+  .status.closed .dot{background:var(--off)}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,125,79,0)}100%{box-shadow:0 0 0 0 rgba(47,125,79,0)}}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;padding:28px 0 64px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:8px 0 18px;letter-spacing:-.5px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 28px}
+  .steps{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+  .steps li{display:flex;gap:14px;align-items:flex-start}
+  .steps b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:14px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:var(--muted)}
+  .facts a{text-decoration:none;border-bottom:1px dashed currentColor}
+
+  /* order builder */
+  .builder{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 50px -25px rgba(60,30,10,.35);position:sticky;top:16px}
+  .builder h2{margin:0 0 4px;font-size:20px}
+  .builder .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:0}
+  .cup{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#f1e3d3}
+  .item .name{flex:1}
+  .item .name strong{display:block}
+  .item .name span{font-size:13px;color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+  .qty button:hover{border-color:var(--accent);color:var(--accent)}
+  .qty output{min-width:18px;text-align:center;font-weight:600}
+  .item.tea{opacity:.75}
+  .item.tea .no{font-size:13px;color:var(--muted);text-align:right;max-width:120px}
+
+  .when{margin:16px 0 4px}
+  .when p{margin:0 0 8px;font-size:14px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{cursor:pointer}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px}
+  .chips span small{display:block;font-size:11px;line-height:1.1;color:var(--muted);text-align:center}
+  .chips.timed span{border-radius:14px;padding:7px 14px;text-align:center;min-width:64px}
+  .chips input:checked + span small{color:#d8c7b8}
+  .chips input:disabled + span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+  .chips input:checked + span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .when .note{margin:8px 0 0;font-size:13px;font-weight:400;color:var(--off)}
+  .ready{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#eef5ee;color:var(--ok);font-size:14px;font-weight:600}
+  .ready[hidden]{display:none}
+
+  /* "как обычно": one-tap reorder for returning guests */
+  .usual{margin:0 0 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#fbe7d6,#f7eee4);border:1.5px dashed var(--accent);animation:pop .35s ease-out}
+  .usual[hidden]{display:none}
+  .usual .hi{margin:0;font-size:13px;color:var(--muted)}
+  .usual .what{margin:2px 0 10px;font-family:Georgia,serif;font-size:19px;font-weight:700}
+  .usual .row{display:flex;gap:10px;align-items:center}
+  .usual .go{flex:1;padding:12px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+  .usual .go:hover{background:var(--accent)}
+  .usual .skip{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .builder.flash .item[data-price]{animation:flash .6s}
+  @keyframes flash{50%{background:#fbe7d6}}
+  .chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;font-size:15px}
+  .total strong{font-size:26px}
+  .cta{display:block;width:100%;text-align:center;text-decoration:none;padding:16px;border-radius:14px;border:0;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s,filter .2s}
+  .cta:hover{filter:brightness(1.06)}
+  .cta:active{transform:scale(.98)}
+  .cta[aria-disabled="true"]{background:#d9c9b9;color:#fff;pointer-events:none}
+  .alt{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:14px;color:var(--muted)}
+  .alt a,.alt button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+  .preview{margin-top:12px;font-size:13px;color:var(--muted);background:#f7eee4;border-radius:10px;padding:10px 12px;white-space:pre-line;display:none}
+  .preview.show{display:block}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;font-size:14px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .find{background:var(--ink);color:var(--bg);padding:56px 0}
+  .find .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .find h3{font-family:Georgia,serif;font-size:22px;margin:0 0 8px}
+  .find p{margin:0;color:#d8c7b8}
+  .find a{color:#fff}
+  footer{padding:20px 0;color:var(--muted);font-size:13px}
+
+  /* pickup ticket: what the guest sees after sending, until they pick up */
+  .ticket{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 50px -25px rgba(60,30,10,.35);animation:pop .4s ease-out}
+  .ticket[hidden],.builder[hidden]{display:none}
+  .tk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .tk-pill{padding:4px 10px;border-radius:999px;background:#f1e3d3;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
+  .ticket.done .tk-pill{background:var(--ok);color:#fff}
+  .tk-main{display:flex;align-items:center;gap:16px;margin:10px 0 12px}
+  .tk-cup{flex:0 0 108px;height:108px}
+  .tk-fill{transition:transform 1s linear}
+  .tk-cup .steam{opacity:0}
+  .ticket.done .tk-cup .steam{opacity:1}
+  .ticket.done .tk-cup .steam path{animation:steam 2.4s ease-in-out infinite}
+  .ticket.done .tk-cup .steam path:nth-child(2){animation-delay:.5s}
+  .ticket.done .tk-cup .steam path:nth-child(3){animation-delay:1s}
+  @keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:.9}100%{transform:translateY(-8px);opacity:0}}
+  .tk-label{margin:0;font-size:14px;color:var(--muted)}
+  .tk-time{margin:0;font-family:Georgia,serif;font-size:44px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .ticket.done .tk-time{color:var(--ok)}
+  .tk-at{margin:4px 0 0;font-size:14px}
+  .tk-bar{height:6px;border-radius:6px;background:#f1e3d3;overflow:hidden}
+  .tk-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+  .ticket.done .tk-bar i{background:var(--ok)}
+  .tk-lines{list-style:none;margin:16px 0 0;padding:0;font-size:15px}
+  .tk-lines li{display:flex;justify-content:space-between;padding:3px 0}
+  .tk-lines li.sum{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-weight:700}
+  .tk-cut{position:relative;margin:18px -22px;border-top:2px dashed var(--line)}
+  .tk-cut:before,.tk-cut:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+  .tk-cut:before{left:-12px}.tk-cut:after{right:-12px}
+  .ticket h3{margin:0 0 8px;font-size:17px}
+  .tk-map{display:block;width:100%;height:auto;border-radius:14px;background:#f7eee4}
+  .tk-map .walk{animation:walk 1.2s linear infinite}
+  @keyframes walk{to{stroke-dashoffset:-16}}
+  .tk-route{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+  .tk-route li{margin:2px 0}
+  .tk-route b{color:var(--ink)}
+  .tk-check{margin:16px 0 0;padding:10px 12px;border-radius:12px;background:#f7eee4;font-size:13px;color:var(--muted)}
+  .tk-actions{display:flex;gap:10px;margin-top:12px}
+  .tk-actions a,.tk-actions button{flex:1;padding:12px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+  .tk-actions a{background:var(--ink);color:var(--bg);border:0}
+  .tk-actions button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .tk-actions button:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* mobile: sticky bottom bar with total */
+  .bar{display:none}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:28px;padding-bottom:40px}
+    .builder,.ticket{position:static}
+    .tk-time{font-size:38px}
+    .find .grid{grid-template-columns:1fr}
+    .bar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;z-index:5}
+    .bar.show{transform:none}
+    .bar a{text-decoration:none;background:var(--accent);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700}
+    body{padding-bottom:76px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">У Лёши</a>
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">Работаем с 8:00 до 20:00</span></span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Кофе, который <em>уже ждёт</em> вас</h1>
+      <p class="lead">Соберите заказ справа и скажите, когда придёте. Мы сварим к этому времени. Без очереди и без ожидания у стойки: заходите и забирайте.</p>
+      <ol class="steps">
+        <li><b>1</b><div>Выберите напитки</div></li>
+        <li><b>2</b><div>Укажите, когда придёте: покажем точное время, к которому всё будет готово</div></li>
+        <li><b>3</b><div>Отправьте заказ в один тап: SMS или звонок</div></li>
+      </ol>
+      <div class="facts">
+        <span>📍 ул. Ленина, д. 1, вход со двора</span>
+        <span>🕗 8:00–20:00</span>
+        <a href="tel:+70000000000">📞 8-900-000-00-00</a>
+      </div>
+    </div>
+
+    <form class="builder" id="order" onsubmit="return false" aria-labelledby="orderTitle">
+      <h2 id="orderTitle">Ваш заказ</h2>
+      <p class="sub">Оплата на месте, когда заберёте</p>
+
+      <div class="usual" id="usual" hidden>
+        <p class="hi">С возвращением! Как в прошлый раз?</p>
+        <p class="what" id="usualWhat"></p>
+        <div class="row">
+          <button type="button" class="go" id="usualGo">Повторить заказ</button>
+          <button type="button" class="skip" id="usualSkip">другое</button>
+        </div>
+      </div>
+
+      <div class="item" data-name="Эспрессо" data-price="150">
+        <div class="cup" aria-hidden="true">☕</div>
+        <div class="name"><strong>Эспрессо</strong><span>150 ₽ · коротко и бодро</span></div>
+        <div class="qty"><button type="button" data-d="-1" aria-label="Убрать эспрессо">−</button><output>0</output><button type="button" data-d="1" aria-label="Добавить эспрессо">+</button></div>
+      </div>
+      <div class="item" data-name="Капучино" data-price="250">
+        <div class="cup" aria-hidden="true">🥛</div>
+        <div class="name"><strong>Капучино</strong><span>250 ₽ · плотная пенка</span></div>
+        <div class="qty"><button type="button" data-d="-1" aria-label="Убрать капучино">−</button><output>0</output><button type="button" data-d="1" aria-label="Добавить капучино">+</button></div>
+      </div>
+      <div class="item" data-name="Латте" data-price="270">
+        <div class="cup" aria-hidden="true">🍮</div>
+        <div class="name"><strong>Латте</strong><span>270 ₽ · мягкий, много молока</span></div>
+        <div class="qty"><button type="button" data-d="-1" aria-label="Убрать латте">−</button><output>0</output><button type="button" data-d="1" aria-label="Добавить латте">+</button></div>
+      </div>
+      <div class="item tea">
+        <div class="cup" aria-hidden="true">🫖</div>
+        <div class="name"><strong>Чай</strong><span>Мы честно только про кофе</span></div>
+        <div class="no">не продаём</div>
+      </div>
+
+      <fieldset class="when" style="border:0;padding:0">
+        <p id="whenTitle">Буду через</p>
+        <div class="chips" id="chips">
+          <label><input type="radio" name="eta" value="10 минут" checked><span>10 мин</span></label>
+          <label><input type="radio" name="eta" value="20 минут"><span>20 мин</span></label>
+          <label><input type="radio" name="eta" value="30 минут"><span>30 мин</span></label>
+          <label><input type="radio" name="eta" value="час"><span>час</span></label>
+        </div>
+        <p class="note" id="whenNote" hidden></p>
+      </fieldset>
+      <div class="ready" id="ready" hidden aria-live="polite"></div>
+
+      <div class="total"><span id="count">Добавьте хотя бы один напиток</span><strong id="sum">0 ₽</strong></div>
+      <a class="cta" id="send" href="#" aria-disabled="true">Отправить заказ</a>
+      <div class="alt">
+        <a href="tel:+70000000000">или позвонить</a>
+        <button type="button" id="copy">скопировать текст</button>
+      </div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+    </form>
+
+    <section class="ticket" id="ticket" hidden aria-labelledby="tkTitle">
+      <div class="tk-head"><span id="tkTitle">Ваш заказ к приходу</span><span class="tk-pill" id="tkPill">Ждём вас</span></div>
+      <div class="tk-main">
+        <svg class="tk-cup" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><clipPath id="cupIn"><path d="M22 34h48l-5 46a8 8 0 0 1-8 7H35a8 8 0 0 1-8-7z"/></clipPath></defs>
+          <g class="steam" fill="none" stroke="#c8581f" stroke-width="3" stroke-linecap="round">
+            <path d="M34 26c-4-5 4-8 0-14"/><path d="M46 26c-4-5 4-8 0-14"/><path d="M58 26c-4-5 4-8 0-14"/>
+          </g>
+          <g clip-path="url(#cupIn)">
+            <rect x="0" y="0" width="100" height="100" fill="#f1e3d3"/>
+            <g class="tk-fill" id="tkFill" style="transform:translateY(53px)">
+              <rect x="0" y="34" width="100" height="70" fill="#6b3a1f"/>
+              <rect x="0" y="34" width="100" height="5" fill="#c99a6b"/>
+            </g>
+          </g>
+          <path d="M22 34h48l-5 46a8 8 0 0 1-8 7H35a8 8 0 0 1-8-7z" fill="none" stroke="#2a1a12" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M69 43h5a10 10 0 0 1 0 20h-7" fill="none" stroke="#2a1a12" stroke-width="3" stroke-linecap="round"/>
+          <path d="M14 93h64" stroke="#2a1a12" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div aria-live="polite">
+          <p class="tk-label" id="tkLabel">Будет готов через</p>
+          <p class="tk-time" id="tkTime">—</p>
+          <p class="tk-at" id="tkAt"></p>
+        </div>
+      </div>
+      <div class="tk-bar"><i id="tkProg"></i></div>
+      <ul class="tk-lines" id="tkLines"></ul>
+
+      <div class="tk-cut" aria-hidden="true"></div>
+
+      <h3>Как найти дверь с чашкой</h3>
+      <svg class="tk-map" viewBox="0 0 320 156" role="img" aria-label="Схема: с улицы Ленина пройдите во двор дома 1, дверь с чашкой внутри двора">
+        <rect x="0" y="120" width="320" height="36" fill="#e6d8c8"/>
+        <text x="14" y="143" font-size="13" fill="#7a6457" font-family="sans-serif">ул. Ленина</text>
+        <rect x="40" y="14" width="240" height="90" rx="6" fill="#d9c6b2"/>
+        <rect x="92" y="32" width="136" height="54" rx="4" fill="#fffaf4"/>
+        <rect x="146" y="84" width="28" height="22" fill="#fffaf4"/>
+        <text x="54" y="38" font-size="15" font-weight="700" fill="#2a1a12" font-family="Georgia,serif">д. 1</text>
+        <text x="104" y="76" font-size="12" fill="#7a6457" font-family="sans-serif">двор</text>
+        <path class="walk" d="M160 136V62H206V40" fill="none" stroke="#c8581f" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round"/>
+        <circle cx="160" cy="136" r="6" fill="#2a1a12"/>
+        <text x="172" y="141" font-size="12" fill="#2a1a12" font-family="sans-serif">вы здесь</text>
+        <rect x="196" y="28" width="20" height="8" rx="2" fill="#c8581f"/>
+        <circle cx="206" cy="14" r="12" fill="#fffaf4" stroke="#c8581f" stroke-width="2"/>
+        <text x="206" y="19" font-size="13" text-anchor="middle">☕</text>
+      </svg>
+      <ol class="tk-route">
+        <li>Дойдите до <b>ул. Ленина, д. 1</b></li>
+        <li>Пройдите <b>во двор</b>, с улицы входа нет</li>
+        <li>Ищите <b>дверь с чашкой</b> и назовите заказ у стойки</li>
+      </ol>
+
+      <p class="tk-check">Проверьте, что SMS ушло. Если сомневаетесь, просто позвоните: заказ примем голосом.</p>
+      <div class="tk-actions">
+        <a href="tel:+70000000000">Позвонить</a>
+        <button type="button" id="tkEdit">Изменить заказ</button>
+      </div>
+    </section>
+  </section>
+</div>
+
+<section class="find" id="find">
+  <div class="wrap grid">
+    <div><h3>Где мы</h3><p>ул. Ленина, д. 1.<br>Вход со двора: ищите дверь с чашкой.</p></div>
+    <div><h3>Когда</h3><p>Каждый день с 8:00 до 20:00.<br>Изредка закрываемся: позвоните, если сомневаетесь.</p></div>
+    <div><h3>Связь</h3><p><a href="tel:+70000000000">8-900-000-00-00</a><br>Звоните или пишите SMS</p></div>
+  </div>
+</section>
+
+<div class="wrap"><footer>© Кофейня «У Лёши». Мы продаём кофе. Кофе вкусный.</footer></div>
+
+<div class="bar" id="bar"><span id="barText">0 ₽</span><a href="#order">К заказу ↑</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var PHONE = '+70000000000', OPEN = 8, CLOSE = 20;
+  var items = [].slice.call(document.querySelectorAll('.item[data-price]'));
+  var send = document.getElementById('send');
+  var preview = document.getElementById('preview');
+
+  var KEY = 'uLeshi.lastOrder', LAST_CALL = 5; // не принимаем заказ позже, чем за 5 мин до закрытия
+
+  // Open / closed indicator
+  var now = new Date(), h = now.getHours(), m = now.getMinutes(), nowM = h * 60 + m;
+  var isOpen = h >= OPEN && h < CLOSE;
+  var st = document.getElementById('status'), stt = document.getElementById('statusText');
+  if (isOpen) {
+    st.classList.add('open');
+    var left = CLOSE * 60 - nowM;
+    stt.textContent = left <= 60 ? 'Открыто, закроемся через ' + left + ' мин' : 'Открыто до 20:00';
+  } else {
+    st.classList.add('closed');
+    stt.textContent = 'Закрыто, откроемся в 8:00';
+  }
+
+  function hhmm(min){ min = ((min % 1440) + 1440) % 1440; var mm = min % 60; return Math.floor(min / 60) + ':' + (mm < 10 ? '0' : '') + mm; }
+
+  // Time-aware pickup slots: real clock times, no slots after closing, pre-order when closed
+  var slots = [];
+  if (isOpen) {
+    [[10,'10 мин','10 минут'],[20,'20 мин','20 минут'],[30,'30 мин','30 минут'],[60,'час','час']].forEach(function(o){
+      var at = nowM + o[0];
+      slots.push({ label: o[1], sub: 'к ' + hhmm(at), at: at, disabled: at > CLOSE * 60 - LAST_CALL,
+                   msg: 'Буду через ' + o[2] + ', к ' + hhmm(at) + '.' });
+    });
+  }
+  var preorder = !slots.some(function(s){ return !s.disabled; });
+  if (preorder) {
+    var day = h < OPEN ? 'сегодня' : 'завтра';
+    slots = [0, 15, 30, 60].map(function(d){
+      var at = OPEN * 60 + d;
+      return { label: hhmm(at), sub: day, at: at, disabled: false, msg: 'Заберу ' + day + ' к ' + hhmm(at) + '.', day: day };
+    });
+    document.getElementById('whenTitle').textContent = 'Заберу ' + day + ' к';
+    var note = document.getElementById('whenNote');
+    note.textContent = isOpen ? 'Сегодня уже не успеем сварить, но можно заказать к открытию.' : 'Сейчас закрыто, но заказ к открытию можно оставить уже сейчас.';
+    note.hidden = false;
+  }
+  var chips = document.getElementById('chips');
+  chips.classList.add('timed');
+  chips.innerHTML = '';
+  var firstFree = -1;
+  slots.forEach(function(s, i){
+    if (!s.disabled && firstFree < 0) firstFree = i;
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="eta" value="' + i + '"' + (s.disabled ? ' disabled' : '') + '><span>' + s.label + '<small>' + (s.disabled ? 'закрыто' : s.sub) + '</small></span>';
+    chips.appendChild(l);
+  });
+  chips.querySelectorAll('input')[firstFree].checked = true;
+  function slot(){ return slots[+document.querySelector('input[name=eta]:checked').value]; }
+
+  // Saved order ("как обычно")
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save(){
+    var o = {}; items.forEach(function(el){ var q = +el.querySelector('output').value; if (q) o[el.dataset.name] = q; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function plural(n, a, b, c){ n = Math.abs(n) % 100; var n1 = n % 10;
+    if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
+
+  function text(){
+    var lines = [], total = 0, count = 0;
+    items.forEach(function(el){
+      var q = +el.querySelector('output').value;
+      if (q) { lines.push(el.dataset.name + ' × ' + q); total += q * el.dataset.price; count += q; }
+    });
+    return { count: count, total: total,
+      msg: 'Здравствуйте! Заказ к приходу:\n' + lines.join('\n') + '\nИтого: ' + total + ' ₽\n' + slot().msg };
+  }
+
+  function render(){
+    var t = text();
+    document.getElementById('sum').textContent = t.total + ' ₽';
+    document.getElementById('count').textContent = t.count
+      ? t.count + ' ' + plural(t.count, 'напиток', 'напитка', 'напитков') : 'Добавьте хотя бы один напиток';
+    document.getElementById('barText').textContent = t.count ? t.count + ' шт · ' + t.total + ' ₽' : '';
+    document.getElementById('bar').classList.toggle('show', t.count > 0);
+    send.setAttribute('aria-disabled', t.count ? 'false' : 'true');
+    send.href = t.count ? 'sms:' + PHONE + '?&body=' + encodeURIComponent(t.msg) : '#';
+    send.textContent = t.count ? 'Отправить заказ · ' + t.total + ' ₽' : 'Отправить заказ';
+    preview.textContent = t.msg;
+    preview.classList.toggle('show', t.count > 0);
+    var s = slot(), ready = document.getElementById('ready');
+    ready.hidden = !t.count;
+    ready.textContent = '✓ ' + (t.count === 1 ? 'Будет готов' : 'Будут готовы') + ' ' + (s.day ? s.day + ' ' : '') + 'к ' + hhmm(s.at) + ', горячим';
+  }
+
+  // "Как обычно" card
+  var usual = document.getElementById('usual'), last = load();
+  var known = last && items.filter(function(el){ return last[el.dataset.name] > 0; });
+  if (known && known.length) {
+    var sum = 0;
+    document.getElementById('usualWhat').textContent = known.map(function(el){
+      sum += last[el.dataset.name] * el.dataset.price;
+      return el.dataset.name + (last[el.dataset.name] > 1 ? ' × ' + last[el.dataset.name] : '');
+    }).join(' + ') + ' · ' + sum + ' ₽';
+    usual.hidden = false;
+    document.getElementById('usualGo').addEventListener('click', function(){
+      items.forEach(function(el){ el.querySelector('output').value = Math.min(9, last[el.dataset.name] || 0); });
+      usual.hidden = true;
+      var b = document.getElementById('order'); b.classList.add('flash');
+      setTimeout(function(){ b.classList.remove('flash'); }, 700);
+      render();
+      send.focus();
+      toast('Готово! Осталось выбрать время и отправить');
+    });
+    document.getElementById('usualSkip').addEventListener('click', function(){ usual.hidden = true; });
+  }
+
+  // Pickup ticket: after sending, the form turns into a live countdown + "how to find us"
+  var TKEY = 'uLeshi.ticket', KEEP = 90 * 60e3, form = document.getElementById('order'),
+      ticket = document.getElementById('ticket'), timer = null;
+  function readyAt(s){ var d = new Date(); d.setHours(0, 0, 0, 0); if (s.day === 'завтра') d.setDate(d.getDate() + 1); d.setMinutes(s.at); return d.getTime(); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function clock(ts){ var d = new Date(ts); return d.getHours() + ':' + pad(d.getMinutes()); }
+
+  function issue(){
+    var t = text(), s = slot(), o = {};
+    items.forEach(function(el){ var q = +el.querySelector('output').value; if (q) o[el.dataset.name] = q; });
+    var tk = { items: o, total: t.total, count: t.count, created: Date.now(), ready: readyAt(s), day: s.day || '' };
+    try { localStorage.setItem(TKEY, JSON.stringify(tk)); } catch (e) {}
+    showTicket(tk, true);
+  }
+
+  function showTicket(tk, scroll){
+    var ul = document.getElementById('tkLines'); ul.innerHTML = '';
+    items.forEach(function(el){
+      var q = tk.items[el.dataset.name]; if (!q) return;
+      var li = document.createElement('li');
+      li.innerHTML = '<span></span><span>' + q * el.dataset.price + ' ₽</span>';
+      li.firstChild.textContent = el.dataset.name + (q > 1 ? ' × ' + q : '');
+      ul.appendChild(li);
+    });
+    var s = document.createElement('li'); s.className = 'sum';
+    s.innerHTML = '<span>Итого, оплата на месте</span><span>' + tk.total + ' ₽</span>'; ul.appendChild(s);
+    form.hidden = true; ticket.hidden = false;
+    document.getElementById('bar').classList.remove('show');
+    clearInterval(timer); tick(tk); timer = setInterval(function(){ tick(tk); }, 1000);
+    if (scroll && window.innerWidth <= 860) ticket.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tick(tk){
+    var now = Date.now(), rem = tk.ready - now, many = tk.count > 1;
+    if (now > tk.ready + KEEP) return closeTicket();
+    var p = Math.max(0, Math.min(1, (now - tk.created) / Math.max(1, tk.ready - tk.created)));
+    document.getElementById('tkFill').style.transform = 'translateY(' + (53 * (1 - p)).toFixed(2) + 'px)';
+    document.getElementById('tkProg').style.width = (p * 100) + '%';
+    var label = document.getElementById('tkLabel'), time = document.getElementById('tkTime'),
+        at = document.getElementById('tkAt'), pill = document.getElementById('tkPill');
+    ticket.classList.toggle('done', rem <= 0);
+    if (rem > 0) {
+      var sec = Math.ceil(rem / 1000), hh = Math.floor(sec / 3600), mm = Math.floor(sec % 3600 / 60);
+      label.textContent = (many ? 'Будут готовы' : 'Будет готов') + ' через';
+      time.textContent = hh ? hh + ' ч ' + pad(mm) + ' мин' : pad(mm) + ':' + pad(sec % 60);
+      at.textContent = (tk.day ? tk.day + ' ' : '') + 'к ' + clock(tk.ready) + ', горячим';
+      pill.textContent = rem <= 10 * 60e3 ? 'Варим ☕' : tk.day ? 'К открытию' : 'Скоро начнём';
+    } else {
+      label.textContent = many ? 'Всё готово!' : 'Готово!';
+      time.textContent = 'Ждём вас';
+      at.textContent = 'С ' + clock(tk.ready) + ' стоит на стойке, горячим';
+      pill.textContent = 'Готов ✓';
+    }
+  }
+
+  function closeTicket(){
+    clearInterval(timer);
+    try { localStorage.removeItem(TKEY); } catch (e) {}
+    ticket.hidden = true; form.hidden = false; render();
+  }
+
+  document.getElementById('tkEdit').addEventListener('click', function(){
+    var tk = null; try { tk = JSON.parse(localStorage.getItem(TKEY)); } catch (e) {}
+    if (tk) items.forEach(function(el){ el.querySelector('output').value = tk.items[el.dataset.name] || 0; });
+    usual.hidden = true;
+    closeTicket();
+    send.focus();
+  });
+
+  send.addEventListener('click', function(){
+    if (send.getAttribute('aria-disabled') === 'true') return;
+    save();
+    setTimeout(issue, 400); // let the SMS app open first; the ticket waits here when the guest comes back
+  });
+
+  items.forEach(function(el){
+    el.addEventListener('click', function(e){
+      var d = e.target.dataset && e.target.dataset.d; if (!d) return;
+      var o = el.querySelector('output');
+      o.value = Math.max(0, Math.min(9, +o.value + +d));
+      render();
+    });
+  });
+  document.querySelectorAll('input[name=eta]').forEach(function(r){ r.addEventListener('change', render); });
+
+  function toast(s){ var t = document.getElementById('toast'); t.textContent = s; t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var t = text();
+    if (!t.count) return toast('Сначала выберите напиток');
+    save();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.msg) : Promise.reject())
+      .then(function(){ toast('Текст скопирован: отправьте его нам'); issue(); }, function(){ toast('Не получилось. Текст заказа под кнопкой'); });
+  });
+
+  render();
+
+  // Came back from the SMS app or reopened the tab: show the live ticket instead of an empty form
+  var saved = null; try { saved = JSON.parse(localStorage.getItem(TKEY)); } catch (e) {}
+  if (saved && saved.ready && Date.now() < saved.ready + KEEP) { usual.hidden = true; showTicket(saved); }
+  else { try { localStorage.removeItem(TKEY); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

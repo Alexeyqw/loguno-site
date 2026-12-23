@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Табличка «Вход со двора» — Кофейня «У Лёши» (для печати)</title>
+<style>
+  @page{size:A4 portrait;margin:0}
+  *{box-sizing:border-box;margin:0}
+  body{background:#2a1c14;color:#2a1500;font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 12px 40px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;color:#f6ead8;max-width:620px;text-align:center}
+  .bar p{flex:1 1 100%;color:#c2a98f;font-size:15px}
+  .bar button,.bar a{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid #ff9f43;background:#ff9f43;color:#2a1500;font:700 17px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .bar a{background:transparent;color:#ff9f43}
+  /* Лист A4 */
+  .sheet{width:210mm;max-width:100%;aspect-ratio:210/297;background:#f6ead8;display:flex;flex-direction:column;padding:12mm 14mm;box-shadow:0 20px 60px #000a;container-type:inline-size;position:relative;overflow:hidden}
+  .sheet::before{content:"";position:absolute;inset:6mm;border:1.2mm dashed #2a150055;border-radius:6mm;pointer-events:none}
+  .kick{text-align:center;font:800 3.4cqw system-ui;letter-spacing:.18em;text-transform:uppercase;color:#c4570a;margin-top:4mm}
+  h1{text-align:center;font:800 15cqw/.92 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:2.5cqw 0 1cqw}
+  h1 em{font-style:normal;color:#c4570a;display:block}
+  .sub{text-align:center;font:600 4cqw/1.25 system-ui;margin-bottom:3cqw}
+  .map{flex:1;min-height:0;background:#fffaf0;border:.6mm solid #d8c3a0;border-radius:4mm;padding:2mm;display:flex}
+  .map svg{width:100%;height:100%}
+  .map .road{fill:#d9c6a6}.map .roadl{stroke:#fffaf0;stroke-width:2;stroke-dasharray:10 8}
+  .map .bld{fill:#e6d2b0;stroke:#a88c68;stroke-width:2}
+  .map .yard{fill:#e9f0dc;stroke:#8a9b6e;stroke-width:2;stroke-dasharray:6 6}
+  .map text{fill:#6b523d;font:600 13px system-ui,sans-serif}
+  .map .num{fill:#2a1500;font-weight:800;font-size:15px}
+  .map .route{fill:none;stroke:#c4570a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12}
+  .map .door{fill:#c4570a}
+  .row{display:flex;align-items:center;gap:5cqw;margin-top:3.5cqw}
+  .qr{flex:none;width:30cqw;text-align:center}
+  .qr .img{background:#fff;padding:1.4cqw;border:.6mm solid #2a1500;border-radius:2.4cqw}
+  .qr .img svg{display:block;width:100%;height:auto}
+  .qr b{display:block;margin-top:1.4cqw;font:800 2.8cqw/1.15 system-ui;text-transform:uppercase;letter-spacing:.06em}
+  .info{flex:1}
+  .info .a{font:800 5.4cqw/1.1 Georgia,serif}
+  .info .h{font:600 3.5cqw system-ui;color:#6b523d;margin:.8cqw 0 2cqw}
+  .info .ph{font:800 7cqw/1 Georgia,serif;white-space:nowrap;letter-spacing:-.01em}
+  .info .pr{margin-top:2cqw;font:700 3.5cqw system-ui}
+  .info .pr span{color:#c4570a}
+  .url{text-align:center;font:600 2.8cqw system-ui;color:#6b523d;margin-top:2.4cqw;word-break:break-all}
+  @media print{
+    body{background:none;padding:0;display:block}
+    .bar{display:none}
+    .sheet{width:210mm;height:297mm;max-width:none;aspect-ratio:auto;box-shadow:none;margin:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <p>Распечатайте на А4 и повесьте на улице у арки или на стене дома № 1 — прохожие найдут вход со двора, а QR откроет заказ.</p>
+  <button type="button" id="print">🖨 Распечатать</button>
+  <a href="./">← На сайт</a>
+</div>
+<main class="sheet" id="sheet">
+  <div class="kick">Кофейня «У Лёши»</div>
+  <h1>Кофе<em>во дворе →</em></h1>
+  <p class="sub">Вход не с улицы. Зайдите во двор дома № 1 — дверь там.</p>
+  <div class="map">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Схема: с улицы Ленина к дому 1, дальше во двор и к двери кофейни">
+      <rect class="road" x="0" y="232" width="400" height="68"/>
+      <line class="roadl" x1="0" y1="266" x2="400" y2="266"/>
+      <text x="14" y="288">ул. Ленина</text>
+      <rect class="bld" x="40" y="110" width="200" height="104" rx="8"/>
+      <text class="num" x="140" y="168" text-anchor="middle">д. 1</text>
+      <rect class="yard" x="256" y="40" width="130" height="174" rx="10"/>
+      <text x="321" y="62" text-anchor="middle">двор</text>
+      <path class="route" d="M92 250 L92 224 L248 224 L248 150 L321 150 L321 100"/>
+      <circle class="door" cx="321" cy="92" r="11"/>
+      <text x="321" y="125" text-anchor="middle" class="num">кофейня</text>
+      <circle cx="92" cy="250" r="7" fill="#2a1500"/>
+      <text x="104" y="254">вы здесь</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="qr"><div class="img" id="qr"></div><b>Заказать заранее</b></div>
+    <div class="info">
+      <div class="a">ул. Ленина, д. 1</div>
+      <div class="h">вход со двора · ежедневно 8:00–20:00</div>
+      <div class="ph">8-900-000-00-00</div>
+      <div class="pr">Эспрессо <span>150 ₽</span> · Капучино <span>250 ₽</span> · Латте <span>270 ₽</span></div>
+    </div>
+  </div>
+  <div class="url" id="url"></div>
+</main>
+<script src="qr.js"></script>
+<script>
+(function(){
+  /* Адрес сайта берём из текущего: табличка лежит рядом с index.html */
+  var u=new URL('./',location.href);u.hash='';u.search='?utm_source=poster';
+  var url=u.href;
+  var svg=window.makeQR&&makeQR(url);
+  var q=document.getElementById('qr');
+  if(svg)q.innerHTML=svg;else q.parentNode.style.display='none';
+  document.getElementById('url').textContent=url.replace(/^https?:\/\//,'').replace(/\?.*$/,'');
+  document.getElementById('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

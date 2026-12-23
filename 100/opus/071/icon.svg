@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#c8581f"/>
+  <g fill="none" stroke="#fffaf4" stroke-width="16" stroke-linecap="round" opacity=".85">
+    <path d="M216 128c-14-18 14-30 0-52"/>
+    <path d="M296 128c-14-18 14-30 0-52"/>
+  </g>
+  <path d="M168 176h176l-22 236q-2 16-18 16H208q-16 0-18-16z" fill="#fffaf4"/>
+  <path d="M152 168a12 12 0 0 1 12-12h184a12 12 0 0 1 12 12v14H152z" fill="#2a1a12"/>
+  <path d="M176 156q80-34 160 0z" fill="#2a1a12"/>
+  <path d="M174.5 246H337.5L329 338H183z" fill="#2a1a12"/>
+  <text x="256" y="314" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="70" font-weight="700" fill="#fffaf4">Л</text>
+</svg>
