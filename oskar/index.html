@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ikhdc7s6N+4VxIcIdhc983B/Xxkh0Wfz294LhfuoP9Q=' 'sha256-HHu9kNbJusd9tGs63DP5VSBZferK96ymPN08AM5NLTA='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="Мысли Оскара Хартманна из 484 роликов: спроси своими словами и попади на нужную секунду. Неофициальный сайт, собран по открытым видео."><meta property="og:title" content="Планета Оскара"><meta property="og:description" content="Мысли Оскара Хартманна из 484 роликов: спроси своими словами и попади на нужную секунду. Неофициальный сайт, собран по открытым видео."><meta property="og:image" content="https://loguno.site/oskar/og.jpg"><meta property="og:url" content="https://loguno.site/oskar/"><meta name="twitter:card" content="summary_large_image"><title>Планета Оскара</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<script>
+// работает раньше всего остального: вопрос, заданный до загрузки, не теряется
+function $id(x){return document.getElementById(x)}
+function hold(v){window.EARLY=v;history.replaceState(null,'',v?'#'+new URLSearchParams({q:v}):location.href)}
+function say(t,b){var a=$id('ans');a.hidden=false;document.body.dataset.state='answer';a.innerHTML='<div class="box">'+(window.EARLY?'<p class="by">Твой вопрос</p><p class="ask"></p>':'')+'<p class="none"></p>'+(b?'<div class="act"><button class="go" data-reload="1">Продолжить</button></div>':'<div class="bar"><i class="run"></i></div>')+'</div>';if(window.EARLY)a.querySelector('.ask').textContent=window.EARLY;a.querySelector('.none').textContent=t}
+function early(e){e.preventDefault();var q=$id('q'),v=q.value.trim();if(v){hold(v);q.blur();say('Вопрос принял. Загружаю планету и поиск.')}}
+function FAIL(e){console.warn(e);var v=window.EARLY||new URLSearchParams(location.hash.slice(1)).get('q')||$id('q').value.trim();if(v)hold(v);say(v?'Интернет оборвался, сайт не догрузился. Вопрос я сохранил.':'Интернет оборвался, сайт не догрузился.',1);addEventListener('online',function(){location.reload()})}
+document.addEventListener('submit',function(e){if(e.target.id==='ask'&&!window.READY)early(e)});
+document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.reload)location.reload();if(t.id==='msg'&&!window.READY){location.hash='m=0';t.textContent='Загружаю…'}});
+</script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./app.css?1798092721"><link rel="modulepreload" href="./app.js?1798092721"><link rel="modulepreload" href="./planet.js?1798092721"><link rel="modulepreload" href="./three.min.js?1798092721"><link rel="preload" as="fetch" href="./d/core.json" crossorigin></head>
+<body class="planet" data-state="home">
+<div id="scene" aria-hidden="true"></div><div id="labs"></div><a id="tip" target="_blank" rel="noopener" hidden></a><i id="stem" hidden></i><div class="shade"></div>
+<header><button class="brand" id="home">Планета Оскара</button><div class="stat" id="stat"></div></header>
+<main id="hero"><p class="eye">Оскар <a target="_blank" rel="noopener" href="https://youtu.be/JR6y93wEdAc?t=2273">спросил гостя</a>: если загрузить все твои видео в ИИ, что он ответит на вопрос</p>
+<h1>«в чём главное послание этого человека?»</h1>
+<button class="go" id="msg">Ответ про Оскара</button><div id="mine"></div></main>
+<div id="time"><button id="play" aria-label="Показать, как росла планета"></button><div class="tw"><output id="yo"></output><input id="year" type="range" aria-label="Год"><div id="ticks"></div></div></div>
+<form id="ask" role="search" autocomplete="off"><input id="q" type="search" enterkeyhint="search" maxlength="200" placeholder="Спроси своими словами" aria-label="Вопрос Оскару"><button id="x" type="button" aria-label="Закрыть" hidden></button><button id="send" aria-label="Найти"></button></form>
+<div id="chips"></div>
+<section id="ans" aria-live="polite" hidden></section>
+<script type="module">Promise.all([import('./app.js?1798092721'),import('./planet.js?1798092721')]).then(([a,s])=>a.start(s)).catch(FAIL)</script>
+</body></html>
